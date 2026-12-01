@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E04_115年度全國大專菁英賽校外觀摩 | 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+</head>
+<body class="edit-mode">
+
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「大專盃觀摩」獨立 PDF</button>
+    </div>
+  </header>
+
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill active">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-single">
+    <div class="helper-banner">
+      <div>💡 <strong>校外／跨校活動核心得分冊：</strong>活動發生於 <strong>115 年 05 月 10 日（日）</strong>，完全落在評鑑計算期間（114/12/01–115/11/30）內！已為您精選 6 張涵蓋不同指定動作之舞台實拍照片。若另有社員現場自拍合照，可點擊下方預留框補入！</div>
+    </div>
+
+    <div class="doc-container" id="evalDocContent" contenteditable="true">
+      <header class="cover-header">
+        <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+        <div><span class="cover-tag">社團活動績效評鑑｜一案一檔獨立結案冊（活動四・校外跨校觀摩）</span></div>
+        <h1>115 年度【全國大專菁英賽暨國家選手選拔賽】<br>校外觀摩與技術學習結案報告</h1>
+        <div class="cover-sub">PDCA 完整紀錄（114-2 學期・2026/05/10・LINE 社群暨 IG 同步紀錄）</div>
+        <div class="cover-meta-grid">
+          <div><strong>觀摩賽事：</strong>115年度全國大專菁英賽</div>
+          <div><strong>觀摩日期：</strong>115 年 05 月 10 日（日）</div>
+          <div><strong>活動性質：</strong>校外全國性體育競賽觀摩</div>
+          <div><strong>社群號召：</strong>157 人 LINE 社群揪團響應</div>
+          <div><strong>社群佐證：</strong>IG 06/04 回顧貼文（86讚）</div>
+          <div><strong>經費支出：</strong>門票與交通社員自籌</div>
+        </div>
+      </header>
+
+      <!-- P -->
+      <section class="eval-section">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-p">P｜計畫與籌備</span>
+            <h2 class="sec-title">Plan & Prepare：校外觀摩企劃與行前籌備紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 2-(1) 校外活動</span>
+        </div>
+
+        <h3>1. 校外觀摩緣起與學習目標</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:20%;"><strong>活動緣起</strong></td>
+              <td>「全國大專菁英賽暨國家選手選拔賽」為全臺大專校院健美與健體領域最高殿堂。本社團為提升幹部與社員之備賽視野、了解正式賽制與裁判評分標準（對稱性、肌肉分離度、指定動作 Posings），特規劃於 115 年 5 月 10 日赴賽場進行實地觀摩學習。</td>
+            </tr>
+            <tr>
+              <td><strong>觀摩重點項目</strong></td>
+              <td>
+                1. 觀察全國級大專選手之七項指定動作（如正面雙肱二頭肌、背面展背、側展胸肌與三頭肌）展示細節。<br>
+                2. 觀摩賽場動線規劃、計分流程與賽前充血（Pump-up）節奏，作為未來本社培訓「北科校隊選手」及舉辦校內友誼賽之標竿。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 【獨立召開】校外觀摩行前協調與社群揪團紀錄</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>協調日期</strong></td>
+              <td style="width:32%;">115 年 05 月 05 日（賽前五日）</td>
+              <td style="width:18%;"><strong>號召平台</strong></td>
+              <td style="width:32%;">北科健身健美社 157 人官方 LINE 社群</td>
+            </tr>
+            <tr>
+              <td><strong>討論與安排重點</strong></td>
+              <td colspan="3">
+                1. 由幹部群於社課及 157 人 LINE 社群宣導賽事資訊，鼓勵有興趣往健美競技發展之社員自由結伴觀賽。<br>
+                2. 指定到場幹部與攝影人員全程拍攝各量級指定動作比較輪次（Callout），於賽後帶回社課檢討分析。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- D -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-d">D｜執行與佐證</span>
+            <h2 class="sec-title">Do：5/10 賽場實拍精選（6張代表動作）與社群紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 2-(1) 現場佐證</span>
+        </div>
+
+        <p>當日由副社長與幹部於社團 157 人 LINE 社群（5/10 15:18）即時發起現場會合號召，並完整紀錄賽事各關鍵評比輪次；於 6/4 官方 IG 回憶錄貼文（86 讚）中亦向全校分享「一起嚴肅的參觀了大專精英盃」之學習成果：</p>
+
+        <div class="photo-evidence-grid">
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_01.jpg" alt="115年度全國大專菁英賽舞台全景">
+            <div class="photo-caption">① 115年度全國大專菁英賽暨國手選拔賽主舞台全景</div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_02.jpg" alt="正面雙肱二頭肌個人評比">
+            <div class="photo-caption">② 選手個人指定動作：正面雙肱二頭肌展示</div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_03.jpg" alt="第一組並排比較評比">
+            <div class="photo-caption">③ 決賽並排比較（Callout）：對稱性與肌群飽滿度評比</div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_04.jpg" alt="背面展背評比">
+            <div class="photo-caption">④ 指定動作：背面展背（Rear Lat Spread）背部細節</div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_05.jpg" alt="側展姿勢與下肢線條">
+            <div class="photo-caption">⑤ 側展姿勢轉向與股四頭肌分離度現場觀摩</div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/elite_cup/elite_06.jpg" alt="全場觀眾席與賽事規模">
+            <div class="photo-caption">⑥ 現場觀眾席視角與高規格燈光計分賽制觀摩</div>
+          </div>
+        </div>
+
+        <div class="photo-evidence-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 （選填）點擊上傳<br>【5/10 LINE 社群揪團截圖 / 社員觀眾席合照】</div>
+            <div class="photo-caption">⑦ 157人社群號召與現場人員留影（選填）</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 （選填）點擊上傳<br>【6/4 IG 回憶錄貼文截圖】</div>
+            <div class="photo-caption">⑧ IG 回顧貼文「參觀大專精英盃」佐證</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C & A -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-c">C｜考核檢討</span>
+            <h2 class="sec-title">Check：觀摩學習心得與社課應用檢討會議</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(8)</span>
+        </div>
+
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>檢討會議日期</strong></td>
+              <td style="width:32%;">115 年 05 月 15 日（賽後幹部交流）</td>
+              <td style="width:18%;"><strong>出席幹部</strong></td>
+              <td style="width:32%;">社長、副社長、教學長、幹部代表</td>
+            </tr>
+            <tr>
+              <td><strong>三大觀摩收穫</strong></td>
+              <td colspan="3">
+                1. <strong>背部與下肢關鍵性：</strong>透過近距離觀摩背面展背與側展比較輪次，深刻體會「闊背肌寬度」與「股四頭肌分離度」是頂尖大專選手拉開差距的核心。<br>
+                2. <strong>帶回 115-1 社課課程設計：</strong>直接促成本學期社課特別強化「滑輪下拉闊背觸診引導」與「深蹲下肢力學專題」（見活動一實拍紀錄）。<br>
+                3. <strong>激發社員訓練動力：</strong>實地見識全國大專生體態水準後，多名社員主動詢問備賽與飲食週期規劃。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>改善與精進對策</strong></td>
+              <td colspan="3">
+                1. <strong>人員合影留存不足：</strong>本次觀摩多專注拍攝舞台上選手畫面，缺少社團成員於會場門口或觀眾席之團體合照。<br>
+                👉 <em>改善對策：</em>往後校外觀摩活動一律指定由隨隊幹部於入場前先拍 1 張社團團體照存證。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sec-header" style="margin-top:28px;">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-a">A｜傳承行動</span>
+            <h2 class="sec-title">Action：銜接長程目標（培育北科代表選手）</h2>
+          </div>
+        </div>
+        <div class="callout-box">
+          <strong>【連結社團中長程發展計畫】</strong><br>
+          本次 115 年 5 月的全國大專菁英賽觀摩，為北科健美社種下了競技健美的種子。未來幹部群將持續帶領有志參賽的社員科學化增肌減脂、練習指定動作（Posing），期望於中長程計畫中正式組建<strong>「北科健美社大專盃代表隊」</strong>，由觀摩者晉升為場上競賽選手，為校爭光！
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>initEvalPage('ntut_bbfc_eval_act_elite_115');</script>
+</body>
+</html>

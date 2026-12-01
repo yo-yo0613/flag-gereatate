@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01_組織章程 | 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+</head>
+<body class="edit-mode">
+
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「章程」獨立 PDF</button>
+    </div>
+  </header>
+
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill active">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-single">
+    <div class="helper-banner">
+      <div>💡 <strong>獨立章程 PDF：</strong>依北科大社團評鑑規範，章程須獨立成冊，並於下方註明<strong>「各次修訂時間」</strong>及<strong>「修訂前後雙欄對照表」</strong>。點擊右上角紅色按鈕即可單獨匯出 <code>01_組織章程.pdf</code>！</div>
+    </div>
+
+    <div class="doc-container" id="evalDocContent" contenteditable="true">
+      <header class="cover-header">
+        <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+        <div><span class="cover-tag">115 年度社團評鑑獨立分冊（一）</span></div>
+        <h1>國立臺北科技大學 健身健美社<br>社團組織章程</h1>
+        <div class="cover-sub">NTUT Bodybuilding & Fitness Club — Charter & Bylaws</div>
+
+        <div class="callout-box" style="text-align:left; margin-top:20px;">
+          <strong>【組織章程修訂沿革紀錄】</strong>（依評鑑必檢規範詳載於章程名稱下方）<br>
+          ・<strong>中華民國 108 年 09 月 15 日</strong>（期初社員大會）訂定通過全文共七章二十條。<br>
+          ・<strong>中華民國 113 年 09 月 20 日</strong>（期初社員大會）第一次修訂通過（新增社團資料數位化與社群管理規範）。<br>
+          ・<strong>中華民國 115 年 11 月 20 日</strong>（115-1 社員大會）第二次修訂通過（修訂第五章第十二條、第十三條：全面改採「免收常年社費制」，並明訂專項活動實支實付與退費機制）。
+        </div>
+      </header>
+
+      <section class="eval-section">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num">必檢條文</span>
+            <h2 class="sec-title">章程全文與核心組織規範（含評審必問 7 大條文）</h2>
+          </div>
+          <span class="sec-score-tag">共通性項目 1-(1)(2)</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">章節名稱</th>
+              <th style="width: 80%;">條文內容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第一章 總則</strong><br>（第 1–3 條）</td>
+              <td>
+                <strong>第 一 條（名稱）：</strong>本社團定名為「國立臺北科技大學健身健美社」（以下簡稱本社）。<br>
+                <strong>第 二 條（宗旨）：</strong>本社以推廣正確重量訓練知識、提倡安全健身風氣、促進社員體魄健康與跨系所運動交流為宗旨。<br>
+                <strong>第 三 條（社址）：</strong>本社社址設於國立臺北科技大學校內（臺北市大安區忠孝東路三段一號）。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>第二章 社員權利與義務</strong><br>（第 4–6 條）</td>
+              <td>
+                <strong>第 四 條（入社資格）：</strong>凡本校在學學生（含大學部、碩博士班及交換生）認同本社宗旨，加入本社官方社群並完成社員登記者，均為本社社員。<br>
+                <strong>第 五 條（社員權利）：</strong>社員享有下列權利：(一) 社員大會發言權與表決權；(二) 社長及幹部之選舉權、被選舉權與罷免權；(三) 優先參與本社舉辦之各項社課、講座、團練及外部品牌贊助福利之權利。<br>
+                <strong>第 六 條（社員義務）：</strong>社員負有下列義務：(一) 遵守本社章程及社員大會決議；(二) 遵守學校重訓室場地安全規則、愛護公用器材並落實槓片歸位與清潔消毒。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>第三章 社員大會召開與權責</strong><br>（第 7–8 條）</td>
+              <td>
+                <strong>第 七 條（最高權力機構）：</strong>社員大會為本社最高權力機構，每學期至少召開一次，由社長於會前公告議程並召集之；必要時得召開臨時社員大會。<br>
+                <strong>第 八 條（職權）：</strong>(一) 訂定與修訂本社組織章程；(二) 審核學期行事曆、年度預算與成果報告；(三) 選舉及罷免社長與核心幹部；(四) 議決社團重大發展與合作事項。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>第四章 幹部架構、職責與選舉罷免</strong><br>（第 9–11 條）</td>
+              <td>
+                <strong>第 九 條（幹部編制與職掌）：</strong>本社設社長一人、副社長一人，下設執行秘書、教學組、活動組、總務組、公關組、宣傳組、器材組、場地組。社長綜理社務並對外代表本社；各組依職掌分擔教學指導、活動企劃、財務核銷、品牌合作、社群美宣、器材維護及場地申請。<br>
+                <strong>第 十 條（產生方式與任期）：</strong>社長及各組幹部於每學年第二學期期末社員大會，由社員公開推薦或自薦並經出席人數過半數投票通過產生，任期一學年，得連選連任一次。<br>
+                <strong>第十一條（罷免規範）：</strong>社長或幹部若有嚴重怠忽職守、挪用資源或損及社團名譽之情事，經全體社員四分之一以上連署提案，並經社員大會出席人數三分之二以上同意，即予罷免解職，由副社長或幹部會議推舉代理人遞補。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>第五章 社費收退與經費管理</strong><br>（第 12–13 條）</td>
+              <td>
+                <strong>第十二條（免收常年社費制）：</strong>為推廣校園無門檻健身文化並減輕學生負擔，<strong>本社自 115 學年度起免收常年社費</strong>，社員無須繳納固定會費即可參與常態社課。社團運作經費以學校補助款及企業品牌贊助支應。<br>
+                <strong>第十三條（專案活動收退費辦法）：</strong>若遇特殊自費專案活動（如社服團購、大型餐敘或校外參訪）需代收代付費用時，採「自由報名、專款專用」原則。社員於活動前 7 日取消報名者無條件全額退費；前 3 至 6 日內取消者退還 70%；已進入客製化製作或活動當日未到者，則發給原團購實體物資。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>第六章 附則</strong><br>（第 14–15 條）</td>
+              <td>
+                <strong>第十四條：</strong>本章程未盡事宜，悉依國立臺北科技大學學生社團輔導辦法及相關法令辦理。<br>
+                <strong>第十五條：</strong>本章程經社員大會出席社員過半數通過，並報請學校課外活動指導組核備後施行，修訂時亦同。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num">修訂對照</span>
+            <h2 class="sec-title">115 年度章程條文修訂前後雙欄對照表</h2>
+          </div>
+          <span class="sec-score-tag">評審重點檢查表</span>
+        </div>
+
+        <p>依社團評鑑規定，凡修訂組織章程條文，均須明確列示<strong>修訂前原條文</strong>與<strong>修訂後條文</strong>對照說明：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 16%;">條文章節</th>
+              <th style="width: 36%; background: #fee2e2; color: #991b1b;">修訂後條文內容（115年現行版）</th>
+              <th style="width: 32%; background: #e0e7ff; color: #1e3a8a;">原條文內容（修訂前）</th>
+              <th style="width: 16%;">修訂理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第五章 經費</strong><br>第十二條</td>
+              <td><strong>第十二條：</strong>為推廣校園無門檻健身文化並減輕學生負擔，<strong>本社自 115 學年度起免收常年社費</strong>，社員無須繳納固定會費即可參與常態社課。社團運作經費以學校補助款及企業品牌贊助支應。</td>
+              <td><strong>第十二條：</strong>本社社員應於每學期期初繳交常年社費新台幣参佰元整，作為社團常態行政與活動開銷之用。</td>
+              <td>落實零門檻推廣校園健身，並以企業贊助替代社員會費負擔。</td>
+            </tr>
+            <tr>
+              <td><strong>第五章 經費</strong><br>第十三條</td>
+              <td><strong>第十三條：</strong>若遇特殊自費專案活動（如社服團購、大型餐敘或校外參訪）需代收代付費用時，採「自由報名、專款專用」原則。活動前 7 日取消全額退費；前 3–6 日退還 70%；已訂製物資則發給實物。</td>
+              <td><strong>第十三條：</strong>社員繳交社費後，除退學或休學外，原則上不予退還。</td>
+              <td>明確訂定專項活動退費比例，保障社員消費權益與零爭議。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>社團組織架構圖</h3>
+        <div class="org-chart">
+          <div class="org-node-top">課外活動指導組 ／ 社團指導老師</div>
+          <div class="org-line-v"></div>
+          <div class="org-node-top" style="background:#334155;">最高權力機構：全體社員大會</div>
+          <div class="org-line-v"></div>
+          <div class="org-node-president">社長（<span class="editable-highlight">陳耕宇</span>） ＆ 執行秘書（賀敬・材資三甲）</div>
+          <div class="org-line-v"></div>
+          <div class="org-dept-grid">
+            <div class="org-dept-card"><div class="org-dept-title">🏋️ 教學組</div><div class="org-dept-person">洪煜勝（防災碩二）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">🎉 活動組</div><div class="org-dept-person">何泓毅（能源四）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">💰 總務組</div><div class="org-dept-person">呂維洋（工管四乙）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">🤝 公關組</div><div class="org-dept-person">李佩宣（防災碩二）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">🎨 宣傳組</div><div class="org-dept-person">洪佳胤（土木三乙）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">🔧 器材組</div><div class="org-dept-person">陳重志（土木二甲）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">📍 場地組</div><div class="org-dept-person">李承祐（互動三）</div></div>
+            <div class="org-dept-card"><div class="org-dept-title">📋 秘書處</div><div class="org-dept-person">賀敬（材資三甲）</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>initEvalPage('ntut_bbfc_eval_charter_115');</script>
+</body>
+</html>

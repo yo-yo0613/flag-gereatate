@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動1_常態重訓實戰社課 (PDCA) | 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+</head>
+<body class="edit-mode">
+
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「常態社課」獨立 PDF</button>
+    </div>
+  </header>
+
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill active">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-single">
+    <div class="helper-banner">
+      <div>💡 <strong>獨立活動結案 PDF（一案一檔）：</strong>本頁嚴格依照北科大社團評鑑「<strong>P 計畫與籌備 ➔ D 執行與簽到 ➔ C 考核與檢討 ➔ A 傳承行動</strong>」四步驟編排，納入 9/29–11/17 真實 8 次社課簽到、IG 公告與 10 張重訓實拍！</div>
+    </div>
+
+    <div class="doc-container" id="evalDocContent" contenteditable="true">
+      <header class="cover-header">
+        <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+        <div><span class="cover-tag">社團活動績效評鑑｜一案一檔獨立結案冊（活動一）</span></div>
+        <h1>115 學年度第一學期<br>【科學化常態重訓實戰社課】系列結案報告</h1>
+        <div class="cover-sub">PDCA 完整執行紀錄（2026/09/29 – 2026/11/17 共 8 次社課）</div>
+        <div class="cover-meta-grid">
+          <div><strong>主辦單位：</strong>北科健身健美社</div>
+          <div><strong>活動期間：</strong>115/09/29 – 115/11/17</div>
+          <div><strong>總人次 / 不重複人數：</strong>63 人次 / 28+ 人</div>
+          <div><strong>教學總籌：</strong>洪煜勝（防災碩二）</div>
+          <div><strong>場地 / 點名負責：</strong>李承祐（互動三）</div>
+          <div><strong>器材安全負責：</strong>陳重志（土木二甲）</div>
+        </div>
+      </header>
+
+      <!-- P: Plan & Prepare -->
+      <section class="eval-section">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-p">P｜計畫與籌備</span>
+            <h2 class="sec-title">Plan & Prepare：社課規劃書與獨立籌備會議紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(1)(2)(3)(4)</span>
+        </div>
+
+        <h3>1. 系列社課基本計畫與核心目標</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:20%;"><strong>活動緣起與目的</strong></td>
+              <td>破除大專生對自由重量訓練（深蹲、硬舉、背部訓練）的恐懼與運動傷害風險，採「免社費、零門檻、小班分組保護」帶領新生建立正確肌力基礎。</td>
+            </tr>
+            <tr>
+              <td><strong>課程模組規劃</strong></td>
+              <td>
+                ・<strong>第一階段（9/29–10/06）：</strong>重訓室安全規範、手臂與背部基礎肌群導覽。<br>
+                ・<strong>第二階段（10/13–10/27）：</strong>下肢力學（槓鈴深蹲）、背部滑輪下拉（Lat Pulldown）、傳統硬舉（Deadlift）分站精修。<br>
+                ・<strong>第三階段（11/03–11/17）：</strong>期中考週彈性自主訓練調整、考後恢復與進階動作矯正。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>宣傳與資源評估</strong></td>
+              <td>透過官方 IG（<code>@ntut_bbfc</code>）發布 Reels 收工預告、LINE 社員社群即時揪團、並使用社團自研「海報＆A5傳單生成器」進行校內宣傳；場地與槓鈴器材運用本校重訓室免費資源，實現零費用高品質教學。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 【獨立召開】115-1 常態社課專項籌備會議紀錄</h3>
+        <p style="font-size:0.84rem; color:#64748b;">（※ 依社團評鑑規範，活動籌備會議獨立召開並詳列分工與討論細流）</p>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議時間／地點</strong></td>
+              <td style="width:32%;">115 年 09 月 22 日（二）19:00｜校內重訓室旁會議區</td>
+              <td style="width:18%;"><strong>主席／紀錄</strong></td>
+              <td style="width:32%;">洪煜勝（教學長）／ 賀敬（執行秘書）</td>
+            </tr>
+            <tr>
+              <td><strong>出席簽到幹部</strong></td>
+              <td colspan="3">洪煜勝、何泓毅、李承祐、陳重志、賀敬、呂維洋、洪佳胤、李佩宣（共 8 員全數出席）</td>
+            </tr>
+            <tr>
+              <td><strong>討論與分工決議</strong></td>
+              <td colspan="3">
+                1. <strong>教學分工：</strong>採「1 位資深幹部帶 2–3 位新手」原則，深蹲與硬舉區由洪煜勝、陳重志雙人擔任保護員（Spotter）。<br>
+                2. <strong>點名數位化：</strong>由場地長李承祐建置《社團點名簽到表.xlsx》雲端試算表，每週二 10:00 準時記錄實到、遲到與請假狀態。<br>
+                3. <strong>安全檢查：</strong>每次社課前 15 分鐘由器材長檢查槓片安全卡扣（Collars）、防滑地墊及跳箱穩固度。<br>
+                4. <strong>課指組規範配合：</strong>確認期中考週（11/3）依課指組規定不強制集合點名，於 IG 公告改為自由自主訓練。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- D: Do -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-d">D｜執行與佐證</span>
+            <h2 class="sec-title">Do：8 次社課簽到表、IG 宣傳與現場教學照片</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(5)(6) ＆ 必檢簽到表</span>
+        </div>
+
+        <h3>1. 115-1 社課實名電子簽到總表（9/29 – 11/17）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>次數</th>
+              <th>日期</th>
+              <th>教學主題／執行狀態</th>
+              <th>簽到總數</th>
+              <th>實到</th>
+              <th>遲到／請假</th>
+              <th>到場率</th>
+              <th>代表簽到學員摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第1次</td><td>09/29</td><td>首次社課：手臂與背部導覽</td><td>7</td><td>6</td><td>請假 1</td><td>85.7%</td><td>李承祐、何承遠、林稟鈞、蕭狀元、蔡其叡、蔡幸恩</td></tr>
+            <tr><td>第2次</td><td>10/06</td><td>自由重量基礎與深蹲站距</td><td>15</td><td><strong>15</strong></td><td>0</td><td><strong>100%</strong></td><td>鄭宇翔、鄭鈞蔚、劉易潤、呂威翰、何宜駿等 15 員</td></tr>
+            <tr><td>第3次</td><td>10/13</td><td>下肢力學與背肌啟動</td><td>7</td><td>5 (+2遲到)</td><td>遲到 2</td><td><strong>100%</strong></td><td>李承祐、林稟鈞、何宜駿、林育丞、陳怡廷、王峻昊、羅賓宇</td></tr>
+            <tr><td>第4次</td><td>10/20</td><td>滑輪下拉＆大重量分站指導</td><td>16</td><td><strong>16</strong></td><td>0</td><td><strong>100%</strong></td><td>何泓毅、李東翰、李奕宏、王若民、黃秉森、高婉媃等 16 員</td></tr>
+            <tr><td>第5次</td><td>10/27</td><td>傳統硬舉（Deadlift）技術專題</td><td>9</td><td>9</td><td>0</td><td><strong>100%</strong></td><td>王峻昊、劉易潤、羅賓宇、簡銘澤、何泓毅等 9 員</td></tr>
+            <tr><td>第6次</td><td>11/03</td><td>配合課指組期中考週彈性自主練</td><td>1</td><td>1</td><td>0</td><td>100%</td><td>李承祐（點名紀錄與場地開放）</td></tr>
+            <tr><td>第7次</td><td>11/10</td><td>期中考後恢復團練</td><td>3</td><td>3</td><td>0</td><td>100%</td><td>李承祐、蕭狀元、何泓毅</td></tr>
+            <tr><td>第8次</td><td>11/17</td><td>社課教學暨評鑑整備</td><td>5</td><td>5</td><td>0</td><td>100%</td><td>李承祐、蔡其叡、蔡幸恩、蕭狀元、羅賓宇</td></tr>
+          </tbody>
+        </table>
+
+        <h3>2. 官方 Instagram (@ntut_bbfc) 社課影音成果佐證</h3>
+        <ul>
+          <li><strong>2026/09/29 Reel（10 讚）：</strong>「第一次社課收工」— 記錄開學第一練（手臂與背），感謝新生與老手到場。</li>
+          <li><strong>2026/10/19 Reel（14 讚）：</strong>「第四次社課收工」— 學期過半回顧，凝聚元老與新面孔向心力。</li>
+          <li><strong>2026/10/26 Reel（11 讚）：</strong>「第五次社課收工 ＆ 期中考週停課公告」— 明確宣導依課指組規定下週暫停集合點名，鼓勵自主訓練。</li>
+        </ul>
+
+        <h3>3. 現場實戰指導照片精選（10 張重訓室實拍）</h3>
+        <div class="photo-evidence-grid">
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_2.jpg" alt="深蹲準備姿勢"><div class="photo-caption">① 深蹲肩胛收緊同步演練</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_3.jpg" alt="幹部檢視站距"><div class="photo-caption">② 幹部蹲姿檢視學員站距軌跡</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_4.jpg" alt="滑輪下拉握距"><div class="photo-caption">③ 滑輪下拉握距與闊背啟動</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_5.jpg" alt="滑輪下拉向心控制"><div class="photo-caption">④ 下拉過程軀幹穩定度引導</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_6.jpg" alt="幹部側邊保護"><div class="photo-caption">⑤ 幹部於側邊協助動作節奏</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_7.jpg" alt="背肌觸診引導"><div class="photo-caption">⑥ 觸診引導感受肩胛下抑發力</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_8.jpg" alt="學員動作矯正"><div class="photo-caption">⑦ 新手手腕與手肘垂直角度矯正</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_9.jpg" alt="ZIVA槓片就位"><div class="photo-caption">⑧ 傳統硬舉起槓前站位與安全檢查</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_10.jpg" alt="脛骨貼槓定位"><div class="photo-caption">⑨ 硬舉雙手握距與脛骨貼槓定位</div></div>
+          <div class="photo-card"><img src="assets/LINE_NOTE_261117_11.jpg" alt="脊柱中立保護"><div class="photo-caption">⑩ 全程緊盯脊柱中立確保零傷害</div></div>
+        </div>
+      </section>
+
+      <!-- C & A: Check & Action -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-c">C｜考核檢討</span>
+            <h2 class="sec-title">Check：成效統計分析與獨立檢討會議紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(7)(8)</span>
+        </div>
+
+        <h3>1. 社課檢討會議紀錄（含正面效益與具體改善對策）</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議日期</strong></td>
+              <td style="width:32%;">115 年 11 月 17 日（第 8 次社課後）</td>
+              <td style="width:18%;"><strong>出席幹部</strong></td>
+              <td style="width:32%;">李承祐、洪煜勝、何泓毅、陳重志、賀敬</td>
+            </tr>
+            <tr>
+              <td><strong>正面效益分析</strong></td>
+              <td colspan="3">
+                1. <strong>高留存與零傷害：</strong>8 次社課累計 63 人次出席，大一/碩一新生佔比高達 42.9%，且全程達成 <strong>0 運動傷害</strong>。<br>
+                2. <strong>尖峰帶動效應：</strong>10/06（15人）與 10/20（16人）證明「直接進場帶練」對大學部理工科系學生極具吸引力。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>檢討問題與改善對策</strong></td>
+              <td colspan="3">
+                1. <strong>問題一：期中考週前後（11/3、11/10）出席人數明顯下降（1–3人）。</strong><br>
+                👉 <em>改善對策：</em>除配合課指組停課外，考後應透過 LINE 群組「揪團打卡」或結合乳清試飲發放，加速喚醒社員回流。<br>
+                2. <strong>問題二：重訓室熱門時段深蹲架與滑輪機較擁擠。</strong><br>
+                👉 <em>改善對策：</em>由場地長提前 15 分鐘進場協調動線，並善用啞鈴與自由槓分流教學。<br>
+                3. <strong>問題三：第 2、3 次社課未同步拍攝 IG Reels，社群紀錄出現小空窗。</strong><br>
+                👉 <em>改善對策：</em>未來固定指派 1 名機動幹部負責每堂課側錄 15 秒短影音。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sec-header" style="margin-top:32px;">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-a">A｜傳承行動</span>
+            <h2 class="sec-title">Action：結案心得與下屆教學傳承建議</h2>
+          </div>
+        </div>
+        <div class="callout-box">
+          <strong>【教學組＆場地組傳承交代】</strong><br>
+          本學期改採「免社費＋直接進重訓室手把手教學」證實是最適合北科健美社的運作模式。建議下屆幹部延續 Google 試算表即時點名制度（並記得在每學期初就把點名表名單同步回填至《社員總名冊》避免漏列），同時維持「1 對 2–3 人」的安全帶練比例，讓新手在安全無壓力的環境中愛上重量訓練！
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>initEvalPage('ntut_bbfc_eval_act_classes_115');</script>
+</body>
+</html>

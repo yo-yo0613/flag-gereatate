@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02_評鑑前半部（組織運作與資源管理）| 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+</head>
+<body class="edit-mode">
+
+  <!-- 頂部 5 大工具導航列 -->
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools" aria-label="生成器切換">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「前半部」獨立 PDF</button>
+    </div>
+  </header>
+
+  <!-- 社團評鑑 5 大獨立分冊切換列 -->
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill active">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-wrapper">
+
+    <!-- 左側快速跳轉目錄 -->
+    <aside class="toc-sidebar">
+      <div class="toc-title">📂 前半部數位目錄</div>
+      <ul class="toc-list">
+        <li><a href="#sec-intro"><span class="toc-badge">必備</span>社團簡介 (2,000字內)</a></li>
+        <li><a href="#sec-2"><span class="toc-badge">02</span>年度行事曆與執行率</a></li>
+        <li><a href="#sec-3"><span class="toc-badge">03</span>未來期望 (短中長程)</a></li>
+        <li><a href="#sec-4"><span class="toc-badge">04</span>組織運作：社員大會</a></li>
+        <li><a href="#sec-5"><span class="toc-badge">05</span>組織運作：幹部例會</a></li>
+        <li><a href="#sec-6"><span class="toc-badge">06</span>組織運作：幹部交接</a></li>
+        <li><a href="#sec-7"><span class="toc-badge">07</span>幹部與35人社員清冊</a></li>
+        <li><a href="#sec-8"><span class="toc-badge">08</span>資料保存與IG成果</a></li>
+        <li><a href="#sec-9"><span class="toc-badge">09</span>零社費財務與器材清冊</a></li>
+      </ul>
+      <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.76rem; color:#64748b;">
+        💡 <strong>組織章程</strong>與<strong>後半部 3 大活動</strong>已依規定拆成獨立檔案，請從上方黑色分冊列切換或各自匯出 PDF！
+      </div>
+    </aside>
+
+    <!-- 右側評鑑主文件 -->
+    <main>
+      <div class="helper-banner">
+        <div>💡 <strong>已依評鑑規定完成拆檔：</strong>本頁專注呈現<strong>「前半部：組織運作與資源管理」</strong>；「章程」與「後半部 3 大活動（常態社課、樂維根挑戰賽、11/20健身挑戰日）」皆已獨立成冊，各自點右上角即可單獨匯出 PDF！</div>
+      </div>
+
+      <div class="doc-container" id="evalDocContent" contenteditable="true">
+
+        <!-- 封面區塊 -->
+        <header class="cover-header">
+          <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+          <div><span class="cover-tag">115 年度國立臺北科技大學學生社團評鑑暨觀摩活動（分冊二）</span></div>
+          <h1>國立臺北科技大學 健身健美社<br>社團評鑑前半部：組織運作與資源管理</h1>
+          <div class="cover-sub">評鑑資料區間：114 年 12 月 01 日 – 115 年 11 月 30 日</div>
+
+          <div class="cover-meta-grid">
+            <div><strong>社團屬性：</strong>體能性社團</div>
+            <div><strong>官方 IG：</strong>@ntut_bbfc（207 粉絲）</div>
+            <div><strong>建檔人數：</strong>35 人（28社員+幹部）</div>
+            <div><strong>現任社長：</strong><span class="editable-highlight">陳耕宇 (電子一甲)</span></div>
+            <div><strong>指導老師：</strong><span class="editable-highlight">體育室指導老師 (點擊填入)</span></div>
+            <div><strong>執行秘書：</strong>賀敬（材資三甲）</div>
+          </div>
+        </header>
+
+        <!-- 社團簡介 -->
+        <section class="eval-section" id="sec-intro">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">總覽</span>
+              <h2 class="sec-title">115 年度社團簡介與發展概況（2,000字內）</h2>
+            </div>
+            <span class="sec-score-tag">對應實施計畫八-(八)-1</span>
+          </div>
+
+          <h3>一、 社團成立宗旨與「免收常年社費」推廣策略</h3>
+          <p>「國立臺北科技大學健身健美社（NTUT BBFC）」創立宗旨在於推廣正確且安全的肌力與體能訓練觀念，破除校園學子對重量訓練之門檻與傷害迷思。本社團於 115 年度正式採行<strong>「免收常年社費制」</strong>，透過<strong>「學校課外活動指導組補助款」</strong>結合<strong>「外部運動品牌商務贊助（THE VEGAN 樂維根、健身工廠）」</strong>雙軌支應，實現零社費卻具備高品質教學與豐富抽獎福利的永續經營模式。</p>
+
+          <h3>二、 115 年度（114/12/01–115/11/30）核心成果亮點</h3>
+          <ul>
+            <li><strong>114-2 × THE VEGAN 樂維根 校園體能挑戰賽（6/2、6/4）：</strong>於六教、三教中庭舉辦握力與引體向上挑戰，結合跨界企業贊助與 IG 短影音宣傳，創下單篇 86 讚全年度最高社群互動。</li>
+            <li><strong>114-2 校外觀摩「參觀大專精英盃」：</strong>帶領社員實地觀摩全國大專頂尖選手賽事，提升技術視野。</li>
+            <li><strong>115-1 科學化常態重訓社課（9/29–11/17 共 8 次）：</strong>捨棄傳統高花費靜態茶會，直接帶新生進入校園重訓室分組手把手帶練（深蹲、滑輪下拉、硬舉），單堂最高達 16 人實到，大一/碩一新生佔比 42.9%。</li>
+            <li><strong>115-1 校園健身挑戰日（11/20・健身工廠贊助）：</strong>於三教旁阿水廣場舉辦全校性男女分組 30 秒啞鈴挑戰賽（預估 80–100 人），同步結合 Google 問卷數據回饋與 115-1 社員大會。</li>
+            <li><strong>全面數位化轉型：</strong>自主開發「5 合 1 社團數位生成器與評鑑系統」（海報、攤位字卡、A5傳單、BD贊助企劃書、社團評鑑專區）並透過 GitHub 開源保存。</li>
+          </ul>
+        </section>
+
+        <!-- 2. 行事曆 -->
+        <section class="eval-section page-break" id="sec-2">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 02</span>
+              <h2 class="sec-title">年度活動行事曆、計畫產生依據與執行成效</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(3)(6)</span>
+          </div>
+
+          <p><strong>【行事曆產生依據】</strong>本社年度行事曆係依據歷屆社課節奏、學校期初/期中考試週課指組規範，並經幹部會議與企業贊助檔期共同討論決議後訂定：</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">時間</th>
+                <th style="width: 26%;">活動名稱與主題</th>
+                <th style="width: 16%;">參與對象</th>
+                <th style="width: 12%;">實際/預估人數</th>
+                <th style="width: 14%;">經費決算/預算</th>
+                <th style="width: 18%;">執行率與狀態</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>115年 05–06月</td>
+                <td><strong>× THE VEGAN 樂維根 校園體能挑戰</strong>（握力＆引體向上）</td>
+                <td>全校師生</td>
+                <td>校內廣泛參與</td>
+                <td>廠商贊助物資</td>
+                <td>✅ 已結案（獨立活動PDF）</td>
+              </tr>
+              <tr>
+                <td>115年 05月10日</td>
+                <td><strong>全國大專菁英賽校外觀摩學習</strong></td>
+                <td>社員與幹部</td>
+                <td>組團觀摩</td>
+                <td>交通自籌</td>
+                <td>✅ 已完成（獨立活動PDF）</td>
+              </tr>
+              <tr>
+                <td>115年 09月中旬</td>
+                <td><strong>社團博覽會暨招新宣傳</strong>（自製大字卡與A5傳單）</td>
+                <td>全校新生</td>
+                <td>招收 28+ 新血</td>
+                <td>NT$ 500</td>
+                <td>✅ 已完成（高轉換招新）</td>
+              </tr>
+              <tr>
+                <td>115年 09/29–11/17</td>
+                <td><strong>115-1 常態重訓實戰社課（共 8 次）</strong></td>
+                <td>本社社員</td>
+                <td>累計 63 人次<br>(單堂最高16人)</td>
+                <td>NT$ 0</td>
+                <td>✅ 已結案（獨立活動PDF）</td>
+              </tr>
+              <tr>
+                <td>115年 11月20日</td>
+                <td><strong>校園健身挑戰日（啞鈴挑戰・健身工廠贊助）暨 115-1 社員大會</strong></td>
+                <td>全校學生與社員</td>
+                <td>60–100 人次<br>(IG 7,304觀看)</td>
+                <td>健工全額贊助獎品</td>
+                <td>✅ 已圓滿結案（獨立活動PDF）</td>
+              </tr>
+              <tr>
+                <td>115年 12月02日</td>
+                <td><strong>115年度學生社團評鑑暨觀摩活動</strong></td>
+                <td>全體幹部</td>
+                <td>10 員</td>
+                <td>NT$ 0（無紙化）</td>
+                <td>📋 雙筆電數位展示</td>
+              </tr>
+              <tr>
+                <td>116年 03–05月</td>
+                <td><strong>115-2 進階健力三項交流、期末聚餐暨幹部交接</strong></td>
+                <td>全體社員</td>
+                <td>約 50 人</td>
+                <td>NT$ 2,000</td>
+                <td>📅 下學期預定規劃</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 3. 未來期望 -->
+        <section class="eval-section page-break" id="sec-3">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 03</span>
+              <h2 class="sec-title">未來期望（短、中、長程社團發展計畫）</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(4)</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 13%;">發展階段</th>
+                <th style="width: 17%;">核心目標</th>
+                <th style="width: 22%;">實施策略</th>
+                <th style="width: 20%;">具體項目</th>
+                <th style="width: 13%;">經費需求</th>
+                <th style="width: 15%;">資源管道與交流</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>短程計畫</strong><br>（1 年內）<br>115–116學年</td>
+                <td>穩固「免社費」低門檻社課品質與全面數位化建檔</td>
+                <td>1. 直接帶練取代高成本茶會<br>2. 導入 GitHub 自研美宣與評鑑系統</td>
+                <td>・每學期 8 次以上重訓社課<br>・建置 35 人完整名冊與電子簽到<br>・IG 粉絲突破 300 人</td>
+                <td>約 NT$ 3,000 / 年</td>
+                <td>課指組補助、校內重訓室；課後問卷回饋改善。</td>
+              </tr>
+              <tr>
+                <td><strong>中程計畫</strong><br>（1–3 年）<br>116–118學年</td>
+                <td>建立常態企業贊助生態系與跨校聯合團練</td>
+                <td>1. 運用《BD 品牌贊助企劃書》簽訂年度贊助夥伴<br>2. 推動臺北聯大／大台北跨校健美交流</td>
+                <td>・每學期至少 1 場全校性體能挑戰賽（如樂維根、健工模式）<br>・舉辦北科盃新手健力友誼賽</td>
+                <td>約 NT$ 12,000 / 年</td>
+                <td>外部運動補給品牌（物資＋經費）；跨校幹部技術交流。</td>
+              </tr>
+              <tr>
+                <td><strong>長程計畫</strong><br>（3 年以上）<br>118學年以後</td>
+                <td>培育全國大專盃健美健力選手與校園健康推廣代表</td>
+                <td>1. 成立大專盃校隊培訓組<br>2. 連結畢業社友建立教練與職涯導師群</td>
+                <td>・組隊出賽大專健美健力錦標賽<br>・協辦全校體適能與肌力檢測週</td>
+                <td>約 NT$ 25,000 / 年</td>
+                <td>體育署計畫、畢業校友贊助、企業專案冠名。</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 4. 社員大會（配合 11/20 活動同步召開） -->
+        <section class="eval-section page-break" id="sec-4">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 04</span>
+              <h2 class="sec-title">組織運作：社員大會（開會通知、簽到、議程與紀錄）</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(5)(8)</span>
+          </div>
+
+          <h3>4.1 開會通知公告紀錄（115/11/17 於 LINE 社群發布）</h3>
+          <div class="callout-box">
+            <strong>📢 【開會通知】國立臺北科技大學健身健美社 115 學年度第一學期社員大會（結合 11/20 校園健身挑戰日同步召開）</strong><br>
+            ・<strong>通知日期：</strong>115 年 11 月 17 日（於社團 LINE 社群與幹部群公告）<br>
+            ・<strong>會議時間：</strong>115 年 11 月 20 日（五）12:00 – 12:10（接續進行校園健身挑戰日）<br>
+            ・<strong>會議地點：</strong>國立臺北科技大學 三教旁阿水廣場<br>
+            ・<strong>會議議程：</strong>(1) 115 學年度新任幹部確認 (2) 組織章程第五章修訂案追認表決（免收常年社費制） (3) 12/2 社團評鑑說明與臨時動議。
+          </div>
+
+          <h3>4.2 115-1 社員大會會議紀錄表</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td style="width:18%;"><strong>會議名稱</strong></td>
+                <td style="width:32%;">115 學年度第一學期社員大會</td>
+                <td style="width:18%;"><strong>會議時間</strong></td>
+                <td style="width:32%;">115 年 11 月 20 日（五）12:00</td>
+              </tr>
+              <tr>
+                <td><strong>會議地點</strong></td>
+                <td>三教旁阿水廣場</td>
+                <td><strong>主席／紀錄</strong></td>
+                <td>社長 <span class="editable-highlight">陳耕宇</span> ／ 執秘 賀敬</td>
+              </tr>
+              <tr>
+                <td><strong>出席簽到</strong></td>
+                <td colspan="3">核心幹部 9 員及現場出席社員（<span class="editable-highlight">11/20 活動結束後填入實到總人數與大合照</span>）</td>
+              </tr>
+              <tr>
+                <td><strong>討論與表決案</strong></td>
+                <td colspan="3">
+                  <strong>【案由】追認並通過組織章程第五章第十二條、第十三條修訂：自 115 學年度起正式實施「免收常年社費制」。</strong><br>
+                  ・<strong>決議：</strong>現場出席社員一致鼓掌／舉手通過，報請課外活動指導組核備施行。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 5. 幹部組織例會 -->
+        <section class="eval-section page-break" id="sec-5">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 05</span>
+              <h2 class="sec-title">組織運作：幹部例會紀錄（活動獨立會議詳見後半部各冊）</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(5)(8)</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 16%;">會議日期與性質</th>
+                <th style="width: 22%;">出席幹部</th>
+                <th style="width: 34%;">討論重點與決議事項</th>
+                <th style="width: 28%;">追蹤執行成果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>115/09/10</strong><br>第一次幹部例會</td>
+                <td>全體幹部 9 員<br>紀錄：賀敬</td>
+                <td>1. 決議本學期採「免社費、直接進重訓室帶練」招新路線。<br>2. 確認社博攤位大字卡、海報、A5 傳單數位製作分工。</td>
+                <td>社博順利吸引跨系新生，建立 28 人活躍名冊。</td>
+              </tr>
+              <tr>
+                <td><strong>115/10/16</strong><br>第二次幹部例會</td>
+                <td>洪煜勝、何泓毅、陳重志、李承祐等 9 員</td>
+                <td>1. 檢視 10/6 社課 15 人出席狀況，調整深蹲與滑輪下拉分站帶練比例。<br>2. 盤點公關組品牌贊助洽談進度（成功啟動健身工廠合作）。</td>
+                <td>10/20 社課創下 16 人最高出席紀錄，零運動傷害。</td>
+              </tr>
+              <tr>
+                <td><strong>115/11/15</strong><br>第三次幹部例會</td>
+                <td>全體幹部 9 員<br>（LINE 記事本同步彙整）</td>
+                <td>1. 彙整《新任幹部資料表》與全社 35 人名冊建檔。<br>2. 確認 11/20《校園健身挑戰日》結合社員大會與問卷 QR 流程。<br>3. 啟動 12/2 社團評鑑數位拆檔製作。</td>
+                <td>48 小時內完成 12 張實拍建檔、BD 贊助物資到位與 5 大評鑑分冊建置。</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.85rem; color:#475569;">※ 註：各活動專屬之「獨立籌備會議」與「獨立檢討會議」紀錄，皆已分別歸檔於後半部 3 本獨立活動 PDF 中。</p>
+        </section>
+
+        <!-- 6. 幹部交接與帳號密碼 -->
+        <section class="eval-section page-break" id="sec-6">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 06</span>
+              <h2 class="sec-title">組織運作：幹部產生訓練、交接機制與帳號密碼管理</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(7)</span>
+          </div>
+
+          <h3>6.1 幹部產生方式與雙軌訓練</h3>
+          <ul>
+            <li><strong>產生方式：</strong>每學年下學期 5 月份公開推薦或自薦，經期末社員大會投票通過後任命。</li>
+            <li><strong>幹部訓練：</strong>交接月辦理「行政企劃傳承（場地申請、評鑑系統操作、BD 贊助提案）」與「重訓保護員（Spotter）安全實作考核」雙軌訓練。</li>
+          </ul>
+
+          <h3>6.2 社團數位資產與官方帳號密碼移交清冊</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">平台／系統名稱</th>
+                <th style="width: 30%;">官方帳號／網址</th>
+                <th style="width: 22%;">密碼保管（資安遮罩）</th>
+                <th style="width: 24%;">主責幹部與交接狀態</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>官方 Instagram</strong></td>
+                <td><code>@ntut_bbfc</code><br><a href="https://www.instagram.com/ntut_bbfc/" target="_blank">instagram.com/ntut_bbfc</a></td>
+                <td><code>ntut_bb********</code><br>（已開啟 2FA 雙重驗證）</td>
+                <td>社長、宣傳長（洪佳胤）<br>✅ 已完成移交</td>
+              </tr>
+              <tr>
+                <td><strong>社團 LINE 社群／幹部群</strong></td>
+                <td>北科健美健身社（社群密碼 <code>1029</code>）</td>
+                <td>3 名共同管理員權限綁定</td>
+                <td>社長、執秘（賀敬）、李承祐<br>✅ 已完成移交</td>
+              </tr>
+              <tr>
+                <td><strong>社團 Google 雲端＆試算表</strong></td>
+                <td><code>社團點名簽到表.xlsx</code></td>
+                <td><code>NTUT_fit********</code></td>
+                <td>李承祐（點名）、呂維洋（總務）<br>✅ 正常運行中</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub 社團數位物資庫</strong></td>
+                <td><code>github.com/yo-yo0613/flag-gereatate</code></td>
+                <td>GitHub 權限移交</td>
+                <td>技術幹部、宣傳長<br>✅ 已開源保存</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 7. 幹部與社員名單 -->
+        <section class="eval-section page-break" id="sec-7">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 07</span>
+              <h2 class="sec-title">幹部名單、社員名單（35人去重版）與年資統計</h2>
+            </div>
+            <span class="sec-score-tag">共通性項目 1-(7)</span>
+          </div>
+
+          <h3>7.1 115 學年度核心幹部名冊</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 12%;">職稱</th>
+                <th style="width: 14%;">姓名</th>
+                <th style="width: 16%;">系級班別</th>
+                <th style="width: 28%;">聯絡 Email</th>
+                <th style="width: 12%;">年資</th>
+                <th style="width: 18%;">核心職責</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>社長</strong></td><td><span class="editable-highlight">陳耕宇</span></td><td>電子一甲</td><td><code>diegochen555@gmail.com</code></td><td>1 年</td><td>社務綜理、對外代表</td></tr>
+              <tr><td><strong>執行秘書</strong></td><td><strong>賀敬</strong></td><td>材資三甲</td><td><code>t112******@ntut.org.tw</code></td><td>3 年</td><td>文書、會議紀錄、評鑑</td></tr>
+              <tr><td><strong>總務長</strong></td><td><strong>呂維洋</strong></td><td>工管四乙</td><td><code>lwy1878@gmail.com</code></td><td>4 年</td><td>預算、核銷、財務管理</td></tr>
+              <tr><td><strong>教學長</strong></td><td><strong>洪煜勝</strong></td><td>防災所碩二</td><td><code>sam10410487@gmail.com</code></td><td>4 年+</td><td>社課課綱、安全指導</td></tr>
+              <tr><td><strong>活動長</strong></td><td><strong>何泓毅</strong></td><td>能源四</td><td><code>t112450035@ntut.org.tw</code></td><td>4 年</td><td>活動企劃、挑戰賽主持</td></tr>
+              <tr><td><strong>公關長</strong></td><td><strong>李佩宣</strong></td><td>防災所碩二</td><td><code>t113******@ntut.org.tw</code></td><td>2 年</td><td>品牌贊助（BD）、外聯</td></tr>
+              <tr><td><strong>宣傳長</strong></td><td><strong>洪佳胤</strong></td><td>土木三乙</td><td><code>t112******@ntut.org.tw</code></td><td>3 年</td><td>IG 視覺、海報傳單</td></tr>
+              <tr><td><strong>器材長</strong></td><td><strong>陳重志</strong></td><td>土木二甲</td><td><code>t113340148@ntut.org.tw</code></td><td>2 年</td><td>器材保管、護具維護</td></tr>
+              <tr><td><strong>場地長</strong></td><td><strong>李承祐</strong></td><td>互動三</td><td><code>t113******@ntut.org.tw</code></td><td>3 年</td><td>場地借用、點名負責人</td></tr>
+            </tbody>
+          </table>
+
+          <h3>7.2 紙本《新任幹部資料表》原件掃描存證</h3>
+          <div class="doc-scan-box">
+            <img src="assets/LINE_NOTE_261117_1.jpg" alt="新任幹部資料表手寫原件">
+            <div style="font-size: 0.8rem; font-weight: 700; color: #475569; margin-top: 6px;">▲ 115 學年度北科健美社《新任幹部資料表》親筆簽名原件</div>
+          </div>
+
+          <h3>7.3 社員完整名冊（彙整總名冊與 9/29–11/17 實到去重名單・個資遮罩版）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 8%;">序號</th>
+                <th style="width: 15%;">學號</th>
+                <th style="width: 18%;">系級班別</th>
+                <th style="width: 14%;">姓名</th>
+                <th style="width: 15%;">社團身份</th>
+                <th style="width: 30%;">聯絡方式／建檔來源</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>113AC1013</code></td><td>互動三</td><td><strong>李承祐</strong></td><td>幹部（場地長）</td><td><code>0958-***-466 / yoyo****</code></td></tr>
+              <tr><td>2</td><td><code>112450035</code></td><td>能源四</td><td><strong>何泓毅</strong></td><td>幹部（活動長）</td><td><code>t112450035@ntut.org.tw</code></td></tr>
+              <tr><td>3</td><td><code>115360129</code></td><td>電子一甲</td><td>何承遠</td><td>一般社員</td><td><code>0979-***-305 / aaro****</code></td></tr>
+              <tr><td>4</td><td><code>114810028</code></td><td>機電二</td><td>林稟鈞</td><td>一般社員</td><td><code>0922-***-665 / iimv****</code></td></tr>
+              <tr><td>5</td><td><code>115590002</code></td><td>資工一</td><td>蕭狀元</td><td>一般社員</td><td><code>0965-***-289 / xzy0****</code></td></tr>
+              <tr><td>6</td><td><code>115370135</code></td><td>工管一甲</td><td>蔡其叡</td><td>一般社員</td><td>社課高出席率社員（4 次）</td></tr>
+              <tr><td>7</td><td><code>115370115</code></td><td>工管一甲</td><td>蔡幸恩</td><td>一般社員</td><td>社課出席建檔（3 次）</td></tr>
+              <tr><td>8</td><td><code>115368025</code></td><td>電子碩一</td><td>陳冠安</td><td>一般社員</td><td><code>0921-***-504 / 003h****</code></td></tr>
+              <tr><td>9</td><td><code>113AC1009</code></td><td>互動三</td><td>高婉媃</td><td>一般社員</td><td>社課出席建檔（10/20）</td></tr>
+              <tr><td>10</td><td><code>115390024</code></td><td>建築一</td><td>陳怡廷</td><td>一般社員</td><td>社課出席建檔（10/13）</td></tr>
+              <tr><td>11</td><td><code>115810021</code></td><td>機電一</td><td>鄭宇翔</td><td>一般社員</td><td>社課出席建檔（10/6）</td></tr>
+              <tr><td>12</td><td><code>115810030</code></td><td>機電一</td><td>鄭鈞蔚</td><td>一般社員</td><td>社課出席建檔（10/6）</td></tr>
+              <tr><td>13</td><td><code>115331037</code></td><td>材資一</td><td>張元品</td><td>一般社員</td><td>社員總名冊建檔</td></tr>
+              <tr><td>14</td><td><code>114300111</code></td><td>機械二甲</td><td>劉易潤</td><td>一般社員</td><td>社課出席建檔（10/6, 10/27）</td></tr>
+              <tr><td>15</td><td><code>111799001</code></td><td>資源所</td><td>許淳硯</td><td>一般社員</td><td><code>0979-***-598 / icem****</code></td></tr>
+              <tr><td>16</td><td><code>114810006</code></td><td>機電二</td><td>劉柏宏</td><td>一般社員</td><td><code>0963-***-969</code>（10/6 出席）</td></tr>
+              <tr><td>17</td><td><code>114300117</code></td><td>機械二甲</td><td>王峻昊</td><td>一般社員</td><td>社課出席建檔（3 次）</td></tr>
+              <tr><td>18</td><td><code>114810010</code></td><td>機電二</td><td>呂威翰</td><td>一般社員</td><td><code>0928-***-996 / Zhii****</code></td></tr>
+              <tr><td>19</td><td><code>115C77407</code></td><td>半導體碩一</td><td>羅賓宇</td><td>一般社員</td><td>社課高出席率社員（4 次）</td></tr>
+              <tr><td>20</td><td><code>115360219</code></td><td>電子一乙</td><td>黃秉森</td><td>一般社員</td><td><code>0970-***-589 / ieep****</code></td></tr>
+              <tr><td>21</td><td><code>115830005</code></td><td>工程一</td><td>簡銘澤</td><td>一般社員</td><td>社課出席建檔（10/20, 10/27）</td></tr>
+              <tr><td>22</td><td><code>114810032</code></td><td>機電二</td><td>何宜駿</td><td>一般社員</td><td>社課高出席率社員（4 次）</td></tr>
+              <tr><td>23</td><td><code>113340157</code></td><td>土木三甲</td><td>林昱呈</td><td>一般社員</td><td>社課出席建檔（10/6）</td></tr>
+              <tr><td>24</td><td><code>114300124</code></td><td>機械二甲</td><td>曾翊誠</td><td>一般社員</td><td>社課出席建檔（10/6）</td></tr>
+              <tr><td>25</td><td><code>114810031</code></td><td>機電二</td><td>林育丞</td><td>一般社員</td><td>社課出席建檔（10/13, 10/20）</td></tr>
+              <tr><td>26</td><td><code>114810025</code></td><td>機電二</td><td>李東翰</td><td>一般社員</td><td>社課出席建檔（10/20）</td></tr>
+              <tr><td>27</td><td><code>115360224</code></td><td>電子一乙</td><td>李奕宏</td><td>一般社員</td><td>社課出席建檔（10/20）</td></tr>
+              <tr><td>28</td><td><code>115360207</code></td><td>電子一乙</td><td>王若民</td><td>一般社員</td><td>社課出席建檔（10/20）</td></tr>
+            </tbody>
+          </table>
+
+          <h3>7.4 社員年資結構分佈（依全社 35 名建檔人員統計）</h3>
+          <table>
+            <thead>
+              <tr><th>年級／年資組別</th><th>人數（佔比）</th><th>代表院系</th><th>社團角色</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>大一／碩一（年資 1 年）</td><td><strong>15 人（42.9%）</strong></td><td>電子、工管、機電、資工、建築、材資、半導體碩</td><td>社課主力參與者與新生力量</td></tr>
+              <tr><td>大二（年資 2 年）</td><td><strong>10 人（28.6%）</strong></td><td>機電、機械、土木</td><td>器材管理與現場保護支援</td></tr>
+              <tr><td>大三（年資 3 年）</td><td><strong>5 人（14.3%）</strong></td><td>互動、材資、土木</td><td>執秘、場地、宣傳核心運作</td></tr>
+              <tr><td>大四及碩二+（年資 4 年+）</td><td><strong>5 人（14.3%）</strong></td><td>防災碩、工管、能源、資源所</td><td>教學長、活動長、公關長、總務長傳承</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 8. 資料保存與數位亮點 -->
+        <section class="eval-section page-break" id="sec-8">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 08</span>
+              <h2 class="sec-title">資料保存（紙本、雲端、GitHub 數位網站與 IG 互動）</h2>
+            </div>
+            <span class="sec-score-tag">資源管理 2-(1) 亮點</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th style="width:22%;">保存維度</th><th style="width:36%;">存放位置</th><th style="width:42%;">保存內容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>📁 紙本保存</strong></td><td>社團辦公室文件夾（執秘賀敬保管）</td><td>歷屆幹部原件登記表、活動核銷發票影本、場地申請單</td></tr>
+              <tr><td><strong>☁️ 雲端保存</strong></td><td>Google Drive ＋ LINE 群記事本/相簿</td><td>試算表點名檔、社課指導實拍攝影庫、品牌贊助合約</td></tr>
+              <tr><td><strong>🌐 社團數位網站</strong></td><td>GitHub & Vercel 雲端開源系統<br><code>github.com/yo-yo0613/flag-gereatate</code></td><td>自研<strong>海報生成器、攤位大字卡系統、A5傳單系統、BD贊助企劃書、社團評鑑數位專區</strong>（社博招新宣傳全由本系統產出）</td></tr>
+            </tbody>
+          </table>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px;">
+            <div>
+              <p><strong>📱 官方 Instagram：</strong><a href="https://www.instagram.com/ntut_bbfc/" target="_blank">@ntut_bbfc</a>（<strong>207 位粉絲</strong>）</p>
+              <ul style="margin-top:6px;">
+                <li>114-2 至 115-1 累積核心貼文與 Reels，11/20 活動單篇破 <strong>7,304 觀看（2,948 觸及、80.6% 非粉絲、51 次分享）</strong>。</li>
+                <li>近 30 天總觀看達 <strong>6,550 次（+76.1%）</strong>、限時動態瀏覽 <strong>3,971 次</strong>。</li>
+              </ul>
+            </div>
+            <div style="display: flex; justify-content: space-around; text-align: center;">
+              <div><img src="assets/ig_qr.png" alt="IG QR" style="width:110px;height:110px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px;"><div style="font-size:0.76rem;font-weight:800;margin-top:4px;">IG (@ntut_bbfc)</div></div>
+              <div><img src="assets/line_qr.png" alt="LINE QR" style="width:110px;height:110px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px;"><div style="font-size:0.76rem;font-weight:800;margin-top:4px;">社員 LINE 群</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. 財務管理與器材清冊 -->
+        <section class="eval-section page-break" id="sec-9">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-num">項目 09</span>
+              <h2 class="sec-title">零社費財務管理制度與器材財產清冊</h2>
+            </div>
+            <span class="sec-score-tag">資源管理 2-(2)(3)(4)(5)</span>
+          </div>
+
+          <div class="callout-box">
+            <strong>💡 【免收常年社費制之財務管控說明】</strong><br>
+            本社團依章程免收常年社費，徹底杜絕會費挪用風險。經費與資源由<strong>學校補助款</strong>與<strong>企業實物贊助（樂維根、健身工廠）</strong>支應；帳務由總務長（呂維洋）記帳，印鑑由社長（陳耕宇）分別保管，落實「印鑑與簿冊分管」原則。
+          </div>
+
+          <h3>9.1 115 年度收支暨贊助物資預決算表</h3>
+          <table>
+            <thead>
+              <tr><th>日期</th><th>項目摘要</th><th>收入/補助/贊助</th><th>支出/派發</th><th>結餘</th><th>稽核備註</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>115/06</td><td>× THE VEGAN 樂維根 挑戰賽物資贊助</td><td>+ 品牌贊助物資</td><td>- 活動全數派發</td><td>0</td><td>附 IG 成果存證</td></tr>
+              <tr><td>115/09</td><td>常年社費收入（依章程免收社費制）</td><td>NT$ 0</td><td>NT$ 0</td><td>NT$ 0</td><td>免收社費</td></tr>
+              <tr><td>115/09</td><td>社博攤位大字卡與 A5 傳單少量印製</td><td>+ NT$ 500</td><td>- NT$ 500</td><td>NT$ 0</td><td>總務呂維洋稽核</td></tr>
+              <tr><td>115/09–11</td><td>8 次常態重訓社課（校內場地義務指導）</td><td>NT$ 0</td><td>NT$ 0</td><td>NT$ 0</td><td>零支出高效運作</td></tr>
+              <tr><td>115/11/20</td><td>校園健身挑戰日（健身工廠贊助全額獎品）</td><td>+ 蛋白飲12罐/蛋白棒12根/提袋/乳清等</td><td>- 現場挑戰與頒獎派發</td><td>0</td><td>實物點交與領獎留影</td></tr>
+            </tbody>
+          </table>
+
+          <h3>9.2 社團產物財產器材清冊（含照片與借用維護紀錄）</h3>
+          <table>
+            <thead>
+              <tr><th>編號</th><th>器材名稱</th><th>數量</th><th>保管位置／人</th><th>使用（借用）紀錄</th><th>清潔與維修紀錄</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BBFC-001</code></td><td>電子／彈簧握力器組</td><td>3 支</td><td>社辦器材櫃（陳重志）</td><td>6/2 挑戰賽、9月社博出勤</td><td>10月酒精消毒上油保養</td></tr>
+              <tr><td><code>BBFC-002</code></td><td>健力舉重護腰帶（M/L）</td><td>2 條</td><td>社辦器材櫃（陳重志）</td><td>9–11月深蹲/硬舉社課借用</td><td>每次課後酒精擦拭風乾</td></tr>
+              <tr><td><code>BBFC-003</code></td><td>拉力帶 ＆ 彈力帶組</td><td>6 組</td><td>社辦器材櫃（陳重志）</td><td>滑輪下拉社課、11/20 備援</td><td>定期清洗檢查無破損</td></tr>
+              <tr><td><code>BBFC-004</code></td><td>攤位大字卡、立牌＆社徽布條</td><td>1 套</td><td>社辦 ＋ GitHub 雲端</td><td>社博、11/20、12/2 評鑑佈置</td><td>護貝防潑水，數位檔永久保存</td></tr>
+            </tbody>
+          </table>
+
+          <div class="photo-evidence-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="photo-card"><img src="assets/LINE_NOTE_261117_9.jpg" alt="槓片歸位"><div class="photo-caption">▲ 器材維護佐證(一)：落實安全卡扣與「槓片使用後歸位」規範</div></div>
+            <div class="photo-card"><img src="assets/LINE_NOTE_261117_12.jpg" alt="器材督導"><div class="photo-caption">▲ 器材維護佐證(二)：幹部督導正確使用護具並於課後清潔歸位</div></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>initEvalPage('ntut_bbfc_eval_part1_115');</script>
+</body>
+</html>

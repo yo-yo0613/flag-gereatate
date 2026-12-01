@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動2_樂維根聯名校園挑戰賽 (PDCA) | 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+</head>
+<body class="edit-mode">
+
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「樂維根挑戰賽」獨立 PDF</button>
+    </div>
+  </header>
+
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill active">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-single">
+    <div class="helper-banner">
+      <div>💡 <strong>為什麼這場必放？</strong>依北科大 115 年評鑑規定（範圍：<strong>114/12/01 – 115/11/30</strong>），貴社於 2026 年 5–6 月與知名運動蛋白品牌 <strong>THE VEGAN 樂維根（@the_vegan.tw）</strong> 聯名合辦之全校性挑戰賽完全在評鑑區間內，且符合「校內外資源整合＋全校師生參與」最高加分指標！</div>
+      <div>📸 <strong>快速補圖：</strong>下方灰色虛線框<strong>滑鼠點一下</strong>，就能直接從電腦或手機把 IG 截圖／現場照片放進來！</div>
+    </div>
+
+    <div class="doc-container" id="evalDocContent" contenteditable="true">
+      <header class="cover-header">
+        <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+        <div><span class="cover-tag">社團活動績效評鑑｜一案一檔獨立結案冊（活動二）</span></div>
+        <h1>北科健身健美社 × THE VEGAN 樂維根<br>【校園握力 ＆ 引體向上體能挑戰賽】結案報告</h1>
+        <div class="cover-sub">PDCA 完整執行紀錄（114-2 學期・2026/05/22 – 2026/06/04）</div>
+        <div class="cover-meta-grid">
+          <div><strong>主辦／合辦：</strong>北科健美社 × THE VEGAN 樂維根</div>
+          <div><strong>活動日期：</strong>115/06/02（握力）、115/06/04（引體）</div>
+          <div><strong>活動地點：</strong>六教中庭、三教中庭</div>
+          <div><strong>活動性質：</strong>全校性體能競賽（跨企業合作）</div>
+          <div><strong>社群互動成效：</strong>IG 貼文與 Reels 合計 181+ 讚</div>
+          <div><strong>參與對象：</strong>全校師生（社團內外皆可挑戰）</div>
+        </div>
+      </header>
+
+      <!-- P -->
+      <section class="eval-section">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-p">P｜計畫與籌備</span>
+            <h2 class="sec-title">Plan & Prepare：活動企劃、企業聯名與獨立籌備會紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(1)(2)(3)(4) ＆ 2-(3)(6)</span>
+        </div>
+
+        <h3>1. 活動企劃概要（企業資源整合 × 校園全體參與）</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:20%;"><strong>活動緣起與特色</strong></td>
+              <td>為打破健身社團僅限重訓室內部交流的侷限，本社團主動接洽國內知名植物性高蛋白品牌 <strong>THE VEGAN 樂維根（@the_vegan.tw）</strong> 贊助合作，將安全、零門檻的體能小遊戲搬到下課人潮聚集的教學大樓中庭，讓全校非社員也能體驗運動樂趣並獲得高蛋白補給品。</td>
+            </tr>
+            <tr>
+              <td><strong>活動場次與項目</strong></td>
+              <td>
+                ・<strong>第一場（2026/06/02）：</strong>校園握力器大挑戰（地點：第六教學大樓中庭）<br>
+                ・<strong>第二場（2026/06/04）：</strong>校園引體向上挑戰賽（地點：第三教學大樓中庭）
+              </td>
+            </tr>
+            <tr>
+              <td><strong>多元宣傳管道</strong></td>
+              <td>於 2026/05/22 透過社團官方 IG（<code>@ntut_bbfc</code>）發布聯名挑戰預告貼文，並於 06/01 因場地協調即時發布公告引導人流至六教、三教中庭。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 【獨立召開】樂維根聯名挑戰賽 籌備會議紀錄</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議日期／地點</strong></td>
+              <td style="width:32%;">115 年 05 月 18 日（一）｜社團辦公室</td>
+              <td style="width:18%;"><strong>主席／紀錄</strong></td>
+              <td style="width:32%;">社長／幹部群（公關、活動、宣傳、器材組）</td>
+            </tr>
+            <tr>
+              <td><strong>討論與分工細流</strong></td>
+              <td colspan="3">
+                1. <strong>品牌對接與物資點交：</strong>公關組確認 THE VEGAN 樂維根贊助試飲補給與挑戰贈品規格，總務組完成物資清點。<br>
+                2. <strong>場地應變方案：</strong>原訂於圖書館前人文廣場舉辦，考量天候與校內動線協調，事前備妥替代場地（六教中庭、三教中庭），並決議若異動即於 IG 貼文置頂通知。<br>
+                3. <strong>安全與裁判標準：</strong>器材組備妥電子握力器與單槓器材測試；活動組負責現場叫號、街訪拍攝與贈品兌換。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- D -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-d">D｜執行與佐證</span>
+            <h2 class="sec-title">Do：IG 真實成果數據、現場照片與活動簽到紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(5)(6) ＆ 必檢照片/簽到</span>
+        </div>
+
+        <h3>1. 官方 Instagram (@ntut_bbfc) 真實執行與互動數據佐證</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">發布日期</th>
+              <th style="width:20%;">貼文類型與網址</th>
+              <th style="width:36%;">貼文主題與真實內容摘要</th>
+              <th style="width:28%;">公開互動成效</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026/05/22<br>（06/01 補充）</td>
+              <td>單圖預告貼文<br><code>@ntut_bbfc</code></td>
+              <td><strong>北科健身健美社 × THE VEGAN 樂維根 校園體能挑戰預告</strong><br>06/01 官方即時留言補充場地調整為「6教中庭、3教中庭」</td>
+              <td>15 讚、1 則官方異動通知留言</td>
+            </tr>
+            <tr>
+              <td>2026/06/02</td>
+              <td>IG Reels 短影音</td>
+              <td><strong>校園握力挑戰街訪實況</strong><br>於 6 教中庭現場邀請路過北科同學實測握力並即時頒發樂維根贈品</td>
+              <td><strong>80 讚、3 留言</strong>（全年度高互動影音）</td>
+            </tr>
+            <tr>
+              <td>2026/06/04</td>
+              <td>輪播成果貼文</td>
+              <td><strong>114-2 學期成果回憶錄</strong><br>收錄與樂維根合辦挑戰賽實況，並同步回顧校外觀摩參觀「大專精英盃」</td>
+              <td><strong>86 讚、4 留言</strong>（全帳號最高讚數貼文）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. 活動現場實況與 IG 截圖存證（點擊虛線框可直接放入照片）</h3>
+        <div class="photo-evidence-grid">
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【5/22 聯名海報 / IG 預告截圖】</div>
+            <div class="photo-caption">① 活動預告網宣與聯名視覺</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【6/2 六教中庭 握力挑戰實況照】</div>
+            <div class="photo-caption">② 六教中庭握力大挑戰現場</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【6/4 三教中庭 引體向上挑戰照】</div>
+            <div class="photo-caption">③ 三教中庭引體向上挑戰與互動</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【樂維根贊助贈品 / 挑戰者領獎照】</div>
+            <div class="photo-caption">④ 品牌贊助物資派發與得獎留影</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【活動現場簽到 / 成績登記表】</div>
+            <div class="photo-caption">⑤ 活動現場簽到與挑戰成績表</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">📸 點擊上傳<br>【參觀大專精英盃 合照或觀摩紀錄】</div>
+            <div class="photo-caption">⑥ 同學期校外觀摩：參觀大專精英盃</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C & A -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-c">C｜考核檢討</span>
+            <h2 class="sec-title">Check：活動檢討會議紀錄（成效分析與改善對策）</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(7)(8)</span>
+        </div>
+
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議日期／地點</strong></td>
+              <td style="width:32%;">115 年 06 月 08 日（一）｜社團檢討會議</td>
+              <td style="width:18%;"><strong>參與人員</strong></td>
+              <td style="width:32%;">全體幹部與協辦工作人員</td>
+            </tr>
+            <tr>
+              <td><strong>正面成效分析</strong></td>
+              <td colspan="3">
+                1. <strong>品牌合作模式大成功：</strong>首度與 THE VEGAN 樂維根聯名即獲得極高社群聲量（IG 單支影片與貼文雙雙突破 80 讚），證明「企業贊助補給品＋趣味挑戰賽」最能吸引非社員目光。<br>
+                2. <strong>跨棟招新效果佳：</strong>把活動直接辦在六教與三教中庭下課動線，成功讓大量理工系所同學認識北科健美社。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>問題檢討與改善</strong></td>
+              <td colspan="3">
+                1. <strong>場地異動通知太臨時：</strong>活動前一天（6/1）才因場地因素從圖書館改為六教、三教中庭，僅於 IG 留言補充容易讓部分同學漏看。<br>
+                👉 <em>改善對策：</em>下學期舉辦大型挑戰賽（如 11/20 校園健身挑戰日）時，務必於活動前 10 天提前向校方核定固定場地（如三教旁阿水廣場），並於預告主圖直接標明地點。<br>
+                2. <strong>缺乏數位問卷回饋：</strong>本次僅以 IG 留言與現場口頭互動為主，缺少量化滿意度數據。<br>
+                👉 <em>改善對策：</em>未來大型活動一律於贈品兌換區設置 Google 問卷 QR Code，留存圓餅圖分析！
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sec-header" style="margin-top:32px;">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-a">A｜傳承行動</span>
+            <h2 class="sec-title">Action：結案傳承與資源延續成果</h2>
+          </div>
+        </div>
+        <div class="callout-box">
+          <strong>【直接促成 115-1 學期《品牌贊助企劃書》與健身工廠合作！】</strong><br>
+          本次與樂維根的成功合作經驗，成為本社團 115 學年度建立標準化《品牌校園行銷 BD 企劃書》的重要基石，並據此在 115 年 11 月順利洽談到<strong>「健身工廠」贊助 11/20《校園健身挑戰日》</strong>（含蛋白飲、蛋白棒、提袋等豐富獎品），實現企業資源的良性循環傳承！
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>initEvalPage('ntut_bbfc_eval_act_vegan_115');</script>
+</body>
+</html>

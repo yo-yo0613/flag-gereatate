@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動3_1120校園健身挑戰日 (PDCA + 問卷QR產生器) | 北科健美社 115 年社團評鑑</title>
+  <link rel="stylesheet" href="css/eval.css">
+  <script src="js/qrcode.min.js"></script>
+  <style>
+    .qr-tool-card {
+      background: #ffffff;
+      border: 2px solid #b91c1c;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.08);
+    }
+    .qr-tool-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #b91c1c;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qr-tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: center;
+    }
+    .qr-input-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .qr-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .qr-standee-preview {
+      border: 2px dashed #b91c1c;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      background: #fef2f2;
+    }
+    #qrCanvasWrap {
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 6px 0;
+    }
+    @media (max-width: 768px) {
+      .qr-tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="edit-mode">
+
+  <header class="top-navbar">
+    <div class="brand-left">
+      <span class="brand-title">🏋️‍♂️ 北科健美健身社</span>
+      <nav class="nav-tools">
+        <a href="index.html" class="nav-link">🎨 海報生成器</a>
+        <a href="cards.html" class="nav-link">🏷️ 攤位大字卡</a>
+        <a href="flyer.html" class="nav-link">📄 宣傳傳單</a>
+        <a href="贊助合作提案企劃書.html" class="nav-link">💼 贊助企劃書</a>
+        <a href="evaluation.html" class="nav-link active">🏆 社團評鑑專區</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-edit-toggle editing" id="btnToggleEdit" onclick="toggleEditMode()">✏️ 直接編輯模式：開啟中</button>
+      <button class="btn btn-reset" onclick="resetEvaluationData()">🔄 重設</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 匯出「11/20挑戰日」獨立 PDF</button>
+    </div>
+  </header>
+
+  <nav class="eval-subnav">
+    <span class="subnav-label">📂 社團評鑑獨立分冊：</span>
+    <a href="eval_charter.html" class="subnav-pill">📜 01_組織章程</a>
+    <a href="evaluation.html" class="subnav-pill">📋 02_前半部（組織與資源）</a>
+    <a href="eval_act_classes.html" class="subnav-pill">🏋️ 03_活動1：常態社課</a>
+    <a href="eval_act_vegan.html" class="subnav-pill">🔥 04_活動2：樂維根挑戰賽</a>
+    <a href="eval_act_1120.html" class="subnav-pill active">🏆 05_活動3：11/20健身挑戰日</a>
+    <a href="eval_act_elite.html" class="subnav-pill">🥇 06_活動4：全國大專菁英賽觀摩</a>
+  </nav>
+
+  <div class="layout-single">
+
+    <!-- 11/20 問卷 QR Code 快速產生器（不列入 PDF 列印） -->
+    <div class="qr-tool-card no-print">
+      <div class="qr-tool-title">📲 11/20 現場必備：Google 回饋問卷 QR Code 快速產生器（含 Apps Script 自動建表）</div>
+      <div class="qr-tool-grid">
+        <div>
+          <p style="font-size:0.86rem; color:#334155;">
+            1. 先用專案資料夾內的 <code>1120問卷建立腳本_AppsScript.gs</code> 在 <a href="https://script.google.com/" target="_blank">Google Apps Script</a> 一鍵建立問卷表單。<br>
+            2. 將產出的<strong>【表單填寫網址】</strong>貼到下方欄位，右側會立刻生成高清 QR Code！<br>
+            3. 11/20 現場請挑戰者掃碼填寫後領參加禮，即可自動收集 Google 問卷圓餅圖貼進本報告「C 考核區」！
+          </p>
+          <div class="qr-input-row">
+            <input type="text" id="qrUrlInput" placeholder="貼上您的 Google 表單網址 (例如 https://docs.google.com/forms/d/e/.../viewform)" value="https://www.instagram.com/ntut_bbfc/">
+            <button class="btn btn-print" onclick="generate1120QR()">🔄 生成 QR Code</button>
+            <button class="btn" style="background:#0f172a; color:#fff;" onclick="downloadQRPng()">📥 下載 QR 圖檔</button>
+          </div>
+        </div>
+        <div class="qr-standee-preview">
+          <div style="font-size:0.82rem; font-weight:900; color:#b91c1c;">掃碼填問卷・領參加禮 💪</div>
+          <div id="qrCanvasWrap"></div>
+          <div style="font-size:0.72rem; color:#475569; font-weight:700;">2026 北科校園健身挑戰日</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="helper-banner">
+      <div>💡 <strong>已填入 11/20 完整結案成果！</strong>已幫您嵌入<strong>男女前五名得獎名單表、IG 7,304 觀看破圈數據圖、以及 Google 問卷 10 份真實回饋圓餅圖與檢討對策</strong>！</div>
+      <div>📸 <strong>如何補入 Downloads / 活動參與人員裡的現場照片？</strong>由於 `Downloads` 與 `Pictures` 在專案資料夾之外，您只要<strong>點一下 D 區下方的 4 個灰色虛線框</strong>，直接選取 `S__9158685_0.jpg`～`243358.jpg` 中最棒的 4 張現場照放進來，就能立刻匯出最終 PDF！（註：`.mp4` 影片無法放進靜態 PDF，明天評鑑現場用筆電另開播放給評審看超加分！）</div>
+    </div>
+
+    <div class="doc-container" id="evalDocContent" contenteditable="true">
+      <header class="cover-header">
+        <img src="assets/ntut_logo.png" alt="北科健美社社徽" class="cover-logo" onerror="this.style.display='none'">
+        <div><span class="cover-tag">社團活動績效評鑑｜一案一檔獨立結案冊（活動三・大型全校活動）</span></div>
+        <h1>國立臺北科技大學<br>【2026 校園健身挑戰日】活動企劃暨結案報告</h1>
+        <div class="cover-sub">PDCA 完整紀錄（2026/11/20・健身工廠贊助・同步召開 115-1 社員大會）</div>
+        <div class="cover-meta-grid">
+          <div><strong>主辦單位：</strong>北科健身健美社</div>
+          <div><strong>贊助禮品：</strong>健身工廠</div>
+          <div><strong>活動時間：</strong>115/11/20（五）12:00–14:00</div>
+          <div><strong>活動地點：</strong>三教旁阿水廣場</div>
+          <div><strong>參與對象：</strong>北科大在校學生為主</div>
+          <div><strong>活動規模：</strong>預計 80–100 人次（大型活動）</div>
+        </div>
+      </header>
+
+      <!-- P -->
+      <section class="eval-section">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-p">P｜計畫與籌備</span>
+            <h2 class="sec-title">Plan & Prepare：完整企劃書、獎項配置與獨立籌備會紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(1)(2)(3)(4)</span>
+        </div>
+
+        <h3>1. 活動基本資料、緣起與目的</h3>
+        <p>為鼓勵學生培養規律運動習慣並降低初學者接觸重訓的門檻，本社團規劃以簡單、安全、男女分組的「30 秒限時啞鈴體能挑戰」為主軸，並成功爭取<strong>健身工廠</strong>贊助蛋白飲、蛋白棒、乳清蛋白與造型鑰匙圈，於校內人流樞紐「三教旁阿水廣場」舉辦全校性趣味競賽。</p>
+
+        <h3>2. 競賽規則、獎勵配置與活動流程</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">時間</th>
+              <th style="width:20%;">流程階段</th>
+              <th style="width:36%;">執行細流內容</th>
+              <th style="width:28%;">場地分區與人力配置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>11:30–12:00</td><td>工作人員進場</td><td>場佈、啞鈴器材安全測試、贈品區與 QR Code 牌準備</td><td>活動總召 1 人、攝影紀錄 1 人</td></tr>
+            <tr><td>12:00–12:10</td><td>活動開場＆社員大會</td><td>115-1 社員大會核心事項確認、標準動作示範、安全提醒</td><td>全體幹部與社員出席簽到</td></tr>
+            <tr><td>12:10–13:30</td><td>男女分組啞鈴挑戰</td><td>依報到順序進行 30 秒有效次數挑戰、裁判計次與排行更新</td><td>報到動線 2 人、裁判計次 2–3 人、計時統計 1–2 人</td></tr>
+            <tr><td>13:30–14:00</td><td>統計、加賽與頒獎</td><td>確認男女前五名（同分加賽）、頒發健工贊助大獎與合照</td><td>拍照／成果紀錄區</td></tr>
+            <tr><td>14:00–14:30</td><td>撤場復原</td><td>清點贊助物資與器材、垃圾分類、場地恢復原狀</td><td>全體幹部場復檢查</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">名次（男女各取5名）</th>
+              <th style="width:52%;">健身工廠贊助獎品內容（男女各一份）</th>
+              <th style="width:30%;">一般參加禮與經費備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>第一名</strong></td><td>提袋 1 個 ＋ PW 蛋白飲－太妃糖奶茶 3 罐 ＋ 蛋白棒 3 根</td><td rowspan="5"><strong>【一般參加禮】</strong>完成挑戰即贈乳清蛋白 1 包 ＋ 造型鑰匙圈 1 個。<br><br><strong>【經費來源】</strong>所有獎品與補給物資均由「健身工廠」贊助提供，大幅節省社費開支。</td></tr>
+            <tr><td><strong>第二名</strong></td><td>PW 蛋白飲－太妃糖奶茶 2 罐 ＋ 蛋白棒 2 根 ＋ 甜甜圈錢包 1 個</td></tr>
+            <tr><td><strong>第三名</strong></td><td>PW 蛋白飲－太妃糖奶茶 1 罐 ＋ 蛋白棒 1 根 ＋ 甜甜圈錢包 1 個</td></tr>
+            <tr><td><strong>第四、五名</strong></td><td>乳清蛋白 2 包 ＋ 造型鑰匙圈 1 個</td></tr>
+          </tbody>
+        </table>
+
+        <h3>3. 安全與風險管理規劃</h3>
+        <ul>
+          <li>競賽前由健美社幹部示範標準動作與常見代償錯誤姿勢；身體不適或近期受傷者不勉強參賽。</li>
+          <li>啞鈴競賽區保持乾燥、平整且淨空，非工作人員禁止進入動線；現場備妥簡易急救用品與校安聯絡方式。</li>
+        </ul>
+
+        <h3>4. 【獨立召開】校園健身挑戰日 專項籌備會議紀錄</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議日期</strong></td>
+              <td style="width:32%;">115 年 11 月 08 日（預告前籌備會）</td>
+              <td style="width:18%;"><strong>出席幹部</strong></td>
+              <td style="width:32%;">陳耕宇、賀敬、李承祐、洪煜勝、何泓毅、李佩宣、陳重志等</td>
+            </tr>
+            <tr>
+              <td><strong>決議重點</strong></td>
+              <td colspan="3">
+                1. 11/09 於官方 IG（<code>@ntut_bbfc</code>）與 <code>@haha06.13</code> 協作發布正式活動預告貼文。<br>
+                2. 確認「報到 ➔ 挑戰 ➔ 掃碼填問卷領參加禮 ➔ 離場」單向流暢動線，並安排同步召開 115-1 社員大會。<br>
+                3. 器材組負責協調啞鈴借用與備援器材（5kg/2kg 矽膠啞鈴、彈力帶）測試。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- D -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-d">D｜執行與佐證</span>
+            <h2 class="sec-title">Do：正式得獎名單、IG 破圈成效數據（7,304 觀看）與現場實況</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(5)(6) ＆ 必檢成績/照片</span>
+        </div>
+
+        <h3>1. 《2026 北科校園健身挑戰日》男女組前五名正式得獎成績表</h3>
+        <div style="display:grid; grid-template-columns: 1.35fr 1fr; gap:16px; align-items:center; margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">名次</th>
+                <th style="width:42%;">男子組得獎者（30秒次數）</th>
+                <th style="width:42%;">女子組得獎者（30秒次數）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>第 1 名</strong></td><td><strong>簡銘澤</strong>（<strong>40 下</strong>）</td><td><strong>施秉恩</strong>（<strong>36 下</strong>）</td></tr>
+              <tr><td><strong>第 2 名</strong></td><td>林煒宸（38 下）</td><td>陳億恩（31 下）</td></tr>
+              <tr><td><strong>第 3 名</strong></td><td>張建嵩（34 下）</td><td>林金莉（31 下）</td></tr>
+              <tr><td><strong>第 4 名</strong></td><td>劉德宇（34 下）</td><td>尤宥蓁（27 下）</td></tr>
+              <tr><td><strong>第 5 名</strong></td><td>陳睿煊（34 下）</td><td>劉品佑（25 下）</td></tr>
+            </tbody>
+          </table>
+          <div class="photo-card">
+            <img src="assets/challenge_1120/winners_poster.jpg" alt="得獎名單公布圖" style="height:245px; object-fit:contain; background:#0f172a;">
+            <div class="photo-caption">▲ 官方 IG 得獎名單公布視覺（含寄信與私訊領獎通知）</div>
+          </div>
+        </div>
+
+        <h3>2. 官方 IG (@ntut_bbfc) 破圈推廣成效（後台真實數據）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>指標類別</th>
+              <th>得獎名單貼文實績（與 haha06.13 協作）</th>
+              <th>帳號 30 天主控板（10/28–11/26）</th>
+              <th>受眾分佈與推廣亮點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>曝光與觀看</strong></td>
+              <td><strong>7,304 次觀看</strong> ／ <strong>2,948 人瀏覽</strong></td>
+              <td><strong>6,550 次觀看（+76.1%）</strong><br>限時動態瀏覽 <strong>3,971 次</strong></td>
+              <td rowspan="2">
+                ・<strong>非粉絲觸及高達 80.6%</strong>（成功打入非社員全校族群）<br>
+                ・核心年齡精準集中於大專青年：<br>
+                　18–24 歲 <strong>55.7%</strong>、25–34 歲 <strong>32.5%</strong>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>互動與成長</strong></td>
+              <td><strong>45 讚、51 次分享</strong>、2 儲存、33 次檔案瀏覽</td>
+              <td>觀眾 <strong>1,157 人（+19.2%）</strong><br>粉絲成長至 <strong>207 人（+12）</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="photo-evidence-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="photo-card"><img src="assets/challenge_1120/ig_post_overview.jpg" alt="貼文總覽7304觀看" style="height:210px; object-fit:contain; background:#f8fafc;"><div class="photo-caption">① 7,304 觀看／2,948 人觸及</div></div>
+          <div class="photo-card"><img src="assets/challenge_1120/ig_post_engage.jpg" alt="互動51分享" style="height:210px; object-fit:contain; background:#f8fafc;"><div class="photo-caption">② 45 讚／51 次分享</div></div>
+          <div class="photo-card"><img src="assets/challenge_1120/ig_post_age.jpg" alt="受眾年齡分佈" style="height:210px; object-fit:contain; background:#f8fafc;"><div class="photo-caption">③ 80.6% 非粉絲破圈觸及</div></div>
+          <div class="photo-card"><img src="assets/challenge_1120/ig_dashboard_home.jpg" alt="粉絲成長至207人" style="height:210px; object-fit:contain; background:#f8fafc;"><div class="photo-caption">④ 粉絲成長至 207 人 (+12)</div></div>
+        </div>
+
+        <h3>3. 活動現場實況照片（點擊虛線框可直接從本機補入 11/20 現場照片）</h3>
+        <div class="photo-evidence-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="photo-card"><div class="photo-placeholder">📸 點擊上傳<br>【阿水廣場報到區／物資桌實況】</div><div class="photo-caption">① 報到區與健工贊助物資陳列</div></div>
+          <div class="photo-card"><div class="photo-placeholder">📸 點擊上傳<br>【幹部示範動作／裁判計次】</div><div class="photo-caption">② 動作示範與安全保護</div></div>
+          <div class="photo-card"><div class="photo-placeholder">📸 點擊上傳<br>【男女選手啞鈴挑戰實況】</div><div class="photo-caption">③ 30 秒啞鈴挑戰賽實況</div></div>
+          <div class="photo-card"><div class="photo-placeholder">📸 點擊上傳<br>【全體工作人員與參賽者合照】</div><div class="photo-caption">④ 現場參與人員與頒獎合影</div></div>
+        </div>
+      </section>
+
+      <!-- C & A -->
+      <section class="eval-section page-break">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-c">C｜考核與問卷</span>
+            <h2 class="sec-title">Check：Google 回饋問卷統計分析 ＆ 活動檢討會議紀錄</h2>
+          </div>
+          <span class="sec-score-tag">活動績效 1-(7)(8) 真實數據</span>
+        </div>
+
+        <h3>1. Google 回饋問卷實測統計（共回收 10 份有效回應・真實表單數據）</h3>
+        <div class="photo-evidence-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <!-- 圖表一：整體活動滿意度 -->
+          <div class="photo-card" style="padding:14px;">
+            <div style="font-weight:900; font-size:0.9rem; color:#0f172a; margin-bottom:10px; text-align:center;">① 活動整體滿意度分佈（正向滿意度 70%）</div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
+              <svg width="130" height="130" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#e2e8f0" stroke-width="6"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#16a34a" stroke-width="6" stroke-dasharray="40 60" stroke-dashoffset="25"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#3b82f6" stroke-width="6" stroke-dasharray="30 70" stroke-dashoffset="85"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="55"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="35"></circle>
+              </svg>
+              <div style="font-size:0.78rem; line-height:1.7;">
+                <div><span style="color:#16a34a;font-weight:900;">●</span> 非常滿意 (5分)：<strong>40%</strong> (4則)</div>
+                <div><span style="color:#3b82f6;font-weight:900;">●</span> 滿意 (4分)：<strong>30%</strong> (3則)</div>
+                <div><span style="color:#f59e0b;font-weight:900;">●</span> 普通 (3分)：<strong>20%</strong> (2則)</div>
+                <div><span style="color:#ef4444;font-weight:900;">●</span> 尚待改善 (2分)：<strong>10%</strong> (1則)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 圖表二：未來參加社課意願 -->
+          <div class="photo-card" style="padding:14px;">
+            <div style="font-weight:900; font-size:0.9rem; color:#0f172a; margin-bottom:10px; text-align:center;">② 未來參加社課／挑戰賽意願（高達 80% 願意）</div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
+              <svg width="130" height="130" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#e2e8f0" stroke-width="6"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#b91c1c" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="25"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#2563eb" stroke-width="6" stroke-dasharray="60 40" stroke-dashoffset="5"></circle>
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#94a3b8" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="45"></circle>
+              </svg>
+              <div style="font-size:0.78rem; line-height:1.7;">
+                <div><span style="color:#b91c1c;font-weight:900;">●</span> 非常願意想學動作：<strong>20%</strong> (2則)</div>
+                <div><span style="color:#2563eb;font-weight:900;">●</span> 願意視課餘時間：<strong>60%</strong> (6則)</div>
+                <div><span style="color:#94a3b8;font-weight:900;">●</span> 暫無意願：<strong>20%</strong> (2則)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">問卷分析維度</th>
+              <th style="width:76%;">真實統計結果（來源：Google 表單 10 則有效回應）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>參與者身份與年級</strong></td><td><strong>大一新生佔 60%</strong>（6則）、大二 20%（2則）、大三 10%（1則）、碩博生 10%（1則）— 精準打中大一目標客群。</td></tr>
+            <tr><td><strong>活動宣傳管道來源</strong></td><td><strong>官方 IG (@ntut_bbfc) 佔 60%</strong>（6則）、現場經過阿水廣場吸引 20%（2則）、LINE 社群/海報 20%（2則）。</td></tr>
+            <tr><td><strong>未來最期待主題（複選）</strong></td><td><strong>品牌聯名試飲試用 80%（8則）</strong>、健力三項新手指導 30%、趣味挑戰賽 30%、營養學講座 20%。</td></tr>
+            <tr><td><strong>參與者真實開放建議</strong></td><td>1. 「<em>可以比一下有公平性的比賽，限時比次數，很多人的動作標準不標準只有半程</em>」<br>2. 「<em>要多多推廣，北科同學很多都不願意進健身房，至少我的同學很少去</em>」</td></tr>
+          </tbody>
+        </table>
+
+        <h3>2. 【獨立召開】校園健身挑戰日 檢討會議紀錄</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width:18%;"><strong>會議日期</strong></td>
+              <td style="width:32%;">115 年 11 月 23 日（活動後檢討會議）</td>
+              <td style="width:18%;"><strong>出席人員</strong></td>
+              <td style="width:32%;">陳耕宇、賀敬、李承祐、洪煜勝、何泓毅、李佩宣、陳重志</td>
+            </tr>
+            <tr>
+              <td><strong>正面效益分析</strong></td>
+              <td colspan="3">
+                1. <strong>宣傳破圈與新生轉換極佳：</strong>IG 貼文達 7,304 觀看（80.6% 非粉絲），且問卷顯示 <strong>60% 參與者為大一生、80% 願意後續參加社課</strong>。<br>
+                2. <strong>品牌贊助合作成功：</strong>健身工廠獎品（PW 蛋白飲、蛋白棒、提袋等）帶動男女前五名激烈競爭（男子第一 40 下、女子第一 36 下），80% 填答者期待未來續辦品牌聯名活動。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>表單回饋問題與具體改善對策</strong></td>
+              <td colspan="3">
+                1. <strong>【針對問卷反映：限時比次數部分動作僅做半程、影響公平性】</strong><br>
+                👉 <em>改善對策：</em>下屆競賽改採「<strong>雙裁判認證制 ＋ 口頭即時喊 No-Rep（不計次）</strong>」，起跑前即明確劃定最低動作行程基準線（例如觸肩／完全鎖定），未達全程立即提醒不算次數，確保獎項絕對公平。<br>
+                2. <strong>【針對問卷反映：許多北科同學仍不敢進校內重訓室】</strong><br>
+                👉 <em>改善對策：</em>持續善用 80% 最受歡迎的「品牌聯名體驗」與阿水廣場戶外推廣活動作為橋樑，並於下學期初加開「零基礎重訓室開箱導覽週」，降低新手心理門檻。<br>
+                3. <strong>【器材借用時程檢討】</strong>向體育組申請器材需提前 1–2 週完成書面申請，已列入交接 SOP。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sec-header" style="margin-top:28px;">
+          <div class="sec-title-wrap">
+            <span class="sec-num pdca-a">A｜傳承行動</span>
+            <h2 class="sec-title">Action：結案心得與下屆傳承交代</h2>
+          </div>
+        </div>
+        <div class="callout-box">
+          <strong>【跨屆傳承建議】</strong><br>
+          大型公開挑戰賽（搭配健身工廠等企業品牌贊助）能用最低社費成本創造全校最高曝光與新生導流。未來幹部可沿用本屆建立之《校園健身挑戰日》企劃模板、計分表格與 Apps Script 回饋問卷流程，並於活動結束後 3 天內即完成結案報告回饋給贊助品牌，建立長期永續合作關係！
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/eval_common.js"></script>
+  <script>
+    initEvalPage('ntut_bbfc_eval_act_1120_115');
+
+    function generate1120QR() {
+      const wrap = document.getElementById('qrCanvasWrap');
+      const url = document.getElementById('qrUrlInput').value.trim() || 'https://www.instagram.com/ntut_bbfc/';
+      wrap.innerHTML = '';
+      new QRCode(wrap, {
+        text: url,
+        width: 150,
+        height: 150,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function downloadQRPng() {
+      const canvas = document.querySelector('#qrCanvasWrap canvas');
+      if (!canvas) {
+        alert('請先生成 QR Code！');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = '1120校園健身挑戰日_問卷QRCODE.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', generate1120QR);
+  </script>
+</body>
+</html>
